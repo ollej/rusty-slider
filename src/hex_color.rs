@@ -26,27 +26,14 @@ impl From<&str> for HexColor {
 
 impl From<HexColor> for Color {
     fn from(color: HexColor) -> Color {
-        match Rgb::from_hex_str(color.as_str()) {
-            Ok(rgb) => Color::new(
-                rgb.red() as f32 / 255.,
-                rgb.green() as f32 / 255.,
-                rgb.blue() as f32 / 255.,
-                1.,
-            ),
-            Err(_) => WHITE,
-        }
+        Color::from(&color)
     }
 }
 impl From<&HexColor> for Color {
     fn from(color: &HexColor) -> Color {
-        match Rgb::from_hex_str(color.as_str()) {
-            Ok(rgb) => Color::new(
-                rgb.red() as f32 / 255.,
-                rgb.green() as f32 / 255.,
-                rgb.blue() as f32 / 255.,
-                1.,
-            ),
-            Err(_) => WHITE,
-        }
+        Rgb::from_hex(color.as_str()).map_or(WHITE, |rgb| {
+            let [r, g, b] = rgb.to_u8();
+            Color::from_rgba(r, g, b, 255)
+        })
     }
 }
