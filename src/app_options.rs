@@ -40,7 +40,7 @@ pub struct AppOptions {
     pub number: u32,
     /// Theme override
     #[command(subcommand)]
-    pub theme_override: ThemeOverride,
+    pub theme_override: Option<ThemeOverride>,
 }
 
 #[derive(Subcommand, Debug, Clone)]

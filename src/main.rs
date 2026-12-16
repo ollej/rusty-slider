@@ -19,10 +19,8 @@ async fn main() {
     let options = AppOptions::parse_from(get_program_parameters().iter());
 
     let mut theme = Theme::load(options.theme_path()).await;
-    match options.theme_override.clone() {
-        ThemeOverride::Theme(theme_options) => {
-            theme = theme.with_overrides(theme_options);
-        }
+    if let Some(ThemeOverride::Theme(theme_options)) = options.theme_override.clone() {
+        theme = theme.with_overrides(theme_options);
     }
     debug!(
         "background_color: {:?} text_color: {:?} heading_color{:?}",
